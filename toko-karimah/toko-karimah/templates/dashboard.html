@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-4">
+
+<h2>Dashboard Admin</h2>
+
+<a href="/tambah"
+   class="btn btn-primary">
+Tambah Produk
+</a>
+
+</div>
+
+<div class="row">
+
+{% for p in produk %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card shadow">
+
+<img src="{{ url_for('static', filename=p.gambar) }}"
+     class="card-img-top">
+
+<div class="card-body">
+
+<h5>{{ p.nama }}</h5>
+
+<p class="text-success fw-bold">
+Rp {{ p.harga }}
+</p>
+
+<a href="/edit/{{ p.id }}"
+   class="btn btn-warning btn-sm">
+Edit
+</a>
+
+<a href="/hapus/{{ p.id }}"
+   class="btn btn-danger btn-sm">
+Hapus
+</a>
+
+</div>
+</div>
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

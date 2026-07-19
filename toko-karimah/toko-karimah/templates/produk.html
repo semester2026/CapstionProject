@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Produk</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Daftar Produk</h1>
+
+    {% for p in produk %}
+    <div class="card">
+        <img src="{{ p.gambar }}" width="150">
+        <h3>{{ p.nama }}</h3>
+        <p>Rp {{ p.harga }}</p>
+
+        <form action="/checkout" method="POST">
+            <input type="hidden" name="nama" value="{{ p.nama }}">
+            <input type="hidden" name="harga" value="{{ p.harga }}">
+
+            <input type="number" name="jumlah" value="1" min="1">
+
+            <button type="submit">Checkout WhatsApp</button>
+        </form>
+    </div>
+    {% endfor %}
+</body>
+</html>

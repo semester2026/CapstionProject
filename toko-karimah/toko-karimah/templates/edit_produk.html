@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+<div class="col-md-6">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h3 class="mb-4">
+Edit Produk
+</h3>
+
+<form method="POST"
+      enctype="multipart/form-data">
+
+<div class="text-center mb-3">
+
+<img src="{{ url_for('static', filename=produk.gambar) }}"
+     width="150"
+     style="
+        object-fit:contain;
+        border-radius:10px;
+        background:white;
+        padding:10px;
+     ">
+
+</div>
+
+<div class="mb-3">
+
+<label>Nama Produk</label>
+
+<input type="text"
+       name="nama"
+       value="{{ produk.nama }}"
+       class="form-control"
+       required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Harga</label>
+
+<input type="number"
+       name="harga"
+       value="{{ produk.harga }}"
+       class="form-control"
+       required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Kategori</label>
+
+<select name="kategori"
+        class="form-control"
+        required>
+
+<option value="Sembako"
+{% if produk.kategori == 'Sembako' %}
+selected
+{% endif %}
+>
+🌾 Sembako
+</option>
+
+<option value="Bumbu Masakan"
+{% if produk.kategori == 'Bumbu Masakan' %}
+selected
+{% endif %}
+>
+🌶️ Bumbu Masakan
+</option>
+
+<option value="Minuman"
+{% if produk.kategori == 'Minuman' %}
+selected
+{% endif %}
+>
+🥤 Minuman
+</option>
+
+<option value="Snack"
+{% if produk.kategori == 'Snack' %}
+selected
+{% endif %}
+>
+🍟 Snack
+</option>
+
+<option value="Perlengkapan Mandi & Cuci"
+{% if produk.kategori == 'Perlengkapan Mandi & Cuci' %}
+selected
+{% endif %}
+>
+🧴 Perlengkapan Mandi & Cuci
+</option>
+
+<option value="Kebutuhan Rumah Tangga Lainnya"
+{% if produk.kategori == 'Kebutuhan Rumah Tangga Lainnya' %}
+selected
+{% endif %}
+>
+🏠 Kebutuhan Rumah Tangga Lainnya
+</option>
+
+<option value="Obat-obatan"
+{% if produk.kategori == 'Obat-obatan' %}
+selected
+{% endif %}
+>
+💊 Obat-obatan
+</option>
+
+</select>
+
+</div>
+
+<div class="mb-3">
+
+<label>Varian / Rasa</label>
+
+<input type="text"
+       name="varian"
+       value="{{ produk.varian }}"
+       class="form-control"
+       placeholder="Contoh: Ayam Bawang, Soto, Kari Ayam">
+
+<small class="text-muted">
+
+Pisahkan varian dengan koma
+
+</small>
+
+</div>
+
+<div class="mb-3">
+
+<label>Ganti Gambar</label>
+
+<input type="file"
+       name="gambar"
+       class="form-control">
+
+</div>
+
+<button class="btn btn-warning w-100">
+
+Update Produk
+
+</button>
+
+</form>
+
+</div>
+</div>
+</div>
+</div>
+
+{% endblock %}

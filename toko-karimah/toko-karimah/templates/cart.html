@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+<h2>
+<i class="bi bi-cart-fill"></i>
+Keranjang Belanja
+</h2>
+
+<a href="/"
+   class="btn btn-secondary">
+
+<i class="bi bi-arrow-left"></i>
+Kembali Belanja
+
+</a>
+
+</div>
+
+{% if cart %}
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<table class="table align-middle">
+
+<thead>
+
+<tr>
+<th>Produk</th>
+<th>Harga</th>
+<th>Qty</th>
+<th>Total</th>
+<th>Aksi</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for item in cart %}
+
+<tr>
+
+<td>
+
+<div class="d-flex align-items-center gap-3">
+
+<img src="{{ url_for('static', filename=item.gambar) }}"
+     width="70"
+     height="70"
+     style="
+        object-fit:contain;
+        background:white;
+        padding:5px;
+        border-radius:10px;
+     ">
+<div>
+<b>{{ item.nama }}</b>
+{% if item.selected_varian %}
+
+<br>
+
+<small class="text-muted">
+
+Varian:
+{{ item.selected_varian }}
+
+</small>
+
+{% endif %}
+</div>
+
+</div>
+
+</td>
+
+<td>
+Rp {{ item.harga }}
+</td>
+
+<td>
+
+<div class="d-flex align-items-center gap-2">
+
+<a href="/cart/decrease/{{ item.id }}"
+   class="btn btn-danger btn-sm">
+-
+</a>
+
+<b>{{ item.get('qty',1) }}</b>
+
+<a href="/cart/increase/{{ item.id }}"
+   class="btn btn-success btn-sm">
++
+</a>
+
+</div>
+
+</td>
+
+<td>
+
+Rp {{ item.harga * item.get('qty',1) }}
+
+</td>
+
+<td>
+
+<a href="/cart/delete/{{ item.id }}"
+   class="btn btn-dark btn-sm">
+
+<i class="bi bi-trash"></i>
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<div class="card mt-4 shadow">
+
+<div class="card-body">
+
+<h4 class="mb-3">
+
+Total Belanja:
+<b class="text-success">
+
+Rp {{ total }}
+
+</b>
+
+</h4>
+
+<form action="/checkout-cart"
+      method="POST">
+
+<button class="btn btn-success btn-lg w-100">
+
+<i class="bi bi-whatsapp"></i>
+
+Checkout via WhatsApp
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+{% else %}
+
+<div class="alert alert-warning">
+
+Keranjang masih kosong
+
+</div>
+
+<a href="/"
+   class="btn btn-primary">
+
+<i class="bi bi-arrow-left"></i>
+Belanja Sekarang
+
+</a>
+
+{% endif %}
+
+{% endblock %}

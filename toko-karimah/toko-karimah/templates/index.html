@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block title %}Beranda{% endblock %}
+
+{% block content %}
+
+<h2 class="mb-4">
+Daftar Produk
+</h2>
+
+<form method="GET"
+      class="mb-4">
+
+<div class="input-group">
+
+<input type="text"
+       name="q"
+       class="form-control"
+       placeholder="Cari produk">
+
+<button class="btn btn-dark">
+Cari
+</button>
+
+</div>
+
+</form>
+
+<div class="mb-4 d-flex gap-2 flex-wrap">
+
+<a href="/"
+   class="btn btn-outline-dark">
+Semua
+</a>
+
+<a href="/?kategori=Sembako"
+   class="btn btn-outline-primary">
+🌾 Sembako
+</a>
+
+<a href="/?kategori=Bumbu Masakan"
+   class="btn btn-outline-danger">
+🌶️ Bumbu Masakan
+</a>
+
+<a href="/?kategori=Minuman"
+   class="btn btn-outline-info">
+🥤 Minuman
+</a>
+
+<a href="/?kategori=Snack"
+   class="btn btn-outline-warning">
+🍟 Snack
+</a>
+
+<a href="/?kategori=Obat-obatan"
+   class="btn btn-outline-danger">
+💊 Obat-obatan
+</a>
+
+<a href="/?kategori=Perlengkapan Mandi & Cuci"
+   class="btn btn-outline-success">
+🧴 Perlengkapan Mandi & Cuci
+</a>
+
+<a href="/?kategori=Kebutuhan Rumah Tangga Lainnya"
+   class="btn btn-outline-secondary">
+🏠 Kebutuhan Rumah Tangga Lainnya
+</a>
+
+</div>
+
+<div class="row">
+
+{% for p in produk %}
+
+<div class="custom-col mb-4">
+
+<div class="card product-card shadow h-100">
+
+<img src="{{ url_for('static', filename=p.gambar) }}"
+     class="card-img-top">
+
+<div class="card-body">
+
+<h6>{{ p.nama }}</h6>
+
+<span class="badge bg-dark mb-2">
+
+{{ p.kategori }}
+
+</span>
+
+{% if p.varian %}
+
+<form action="/add-to-cart/{{ p.id }}"
+      method="POST">
+
+<select name="varian"
+        class="form-select mb-2">
+
+{% for v in p.varian.split(',') %}
+
+<option value="{{ v.strip() }}">
+
+{{ v.strip() }}
+
+</option>
+
+{% endfor %}
+
+</select>
+
+{% else %}
+
+<form action="/add-to-cart/{{ p.id }}"
+      method="POST">
+
+{% endif %}
+
+<p class="text-success fw-bold">
+Rp {{ p.harga }}
+</p>
+
+<button class="btn btn-primary w-100 mb-2">
+
+Tambah Keranjang
+
+</button>
+
+</form>
+
+<form action="/checkout-cart"
+      method="POST">
+
+<button class="btn btn-success w-100">
+
+<i class="bi bi-whatsapp"></i>
+
+Checkout WhatsApp
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
